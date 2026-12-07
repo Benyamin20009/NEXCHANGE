@@ -1,0 +1,24 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////data/nexchange_demo.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - demo_data:/data
+    restart: unless-stopped
+  bot:
+    build: .
+    command: ["python", "-m", "app.bot"]
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////data/nexchange_demo.db
+    volumes:
+      - demo_data:/data
+    depends_on:
+      - api
+    restart: unless-stopped
+volumes:
+  demo_data:
